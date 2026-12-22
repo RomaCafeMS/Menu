@@ -1,0 +1,36 @@
+.live{margin-bottom:18px}.live button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.lv-hi{font-weight:700;margin:8px 0}
+.lv-st,.lv-top{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.lv-st button{flex:0 0 76px;padding:0}.lv-st span{display:grid;place-items:center;width:72px;height:72px;margin:auto;border-radius:50%;padding:3px;font-size:30px;background:conic-gradient(#f4ea2a,#8cf04a,#0a6cf0,#f4ea2a)}
+.lv-st .seen span{background:var(--line)}.lv-st img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.lv-st small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-ban,.lv-season{margin:10px 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--acc);font-weight:700}
+.lv-season{text-align:center;font-size:1.3rem;border-width:2px}
+.lv-top button{flex:0 0 120px;position:relative;background:var(--card);border-radius:16px;padding:8px}
+.lv-top img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.lv-top span{display:block}
+.lv-top b{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#f4ea2a;color:#0c1735}
+.sv{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#16245c,#060b1d);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.sv>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sv-bars{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px}
+.sv-bars b{flex:1;height:3px;background:#fff4;overflow:hidden}.sv-bars i{display:block;height:100%;width:0;background:#fff}
+.sv-bars .done i{width:100%}.sv-bars .now i{animation:lvbar linear forwards}.sv.pause i{animation-play-state:paused}
+.sv-tx{position:absolute;bottom:0;left:0;right:0;padding:40px 22px calc(30px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,#000c)}
+.sv .sv-x{position:absolute;top:calc(20px + env(safe-area-inset-top));left:12px;width:40px;height:40px;border:0;border-radius:50%;background:#0008;color:#fff}
+@keyframes lvbar{to{width:100%}}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}.fx i{position:absolute;top:-30px;font-style:normal;color:#fff;animation:lvfall linear infinite}
+@keyframes lvfall{to{transform:translate(30px,110vh) rotate(360deg)}}
+/* ڕووکاری بۆنەکان */
+html[data-season][data-season]{--ink:#fff;--mut:#d5dbea;--line:#ffffff22;--price:var(--acc)}
+html[data-season] body{background:var(--bg);color:var(--ink)}
+html[data-season] .hero{background:var(--hero)}
+html[data-season] .chip.on{background:var(--acc);color:#111}
+html[data-season="newyear"][data-season]{--bg:#06122b;--card:#102247;--acc:#ffd66b;--hero:radial-gradient(circle at 20% 0,#2c5aa0,#0a1738 70%)}
+html[data-season="newroz"][data-season]{--bg:#0f2416;--card:#1a3a24;--acc:#ffc928;--hero:linear-gradient(180deg,#c8102e,#e8720c 55%,#1f7a3a)}
+html[data-season="eid"][data-season]{--bg:#140f2e;--card:#241c4a;--acc:#e9c46a;--hero:radial-gradient(circle at 85% 15%,#f5e6a8 0 26px,#3b2a78 28px,#1b1240)}
+html[data-season="adha"][data-season]{--bg:#062521;--card:#0e3b34;--acc:#d9b56c;--hero:repeating-linear-gradient(45deg,#0f4d42 0 18px,#0b4038 18px 36px)}
+html[data-season="flag"][data-season]{--bg:#111a14;--card:#1d2a21;--acc:#febd11;--hero:linear-gradient(#ed2024 33%,#fff 33% 66%,#278e43 66%)}
+html[data-season="flag"] .hero-in{background:#000a;border-radius:18px}
+html[data-season="party"][data-season]{--bg:#1d0a2e;--card:#341250;--acc:#ff6ec7;--hero:linear-gradient(120deg,#7b2ff7,#f107a3,#ff9f1c)}
+html[data-season="newroz"] .card{border-bottom:3px solid #e8720c}
+html[data-season="eid"] .card,html[data-season="adha"] .card{border:1px solid var(--acc)}
+html[data-season="party"] .card{border:2px dashed var(--acc)}

@@ -1,0 +1,101 @@
+/* ستۆری، ئاگاداری، پڕفرۆش، ڕووکاری بۆنەکان — هەمووی لە live.json دێت */
+(function () {
+  "use strict";
+  var D = {}, last = "", box, fx = "";
+  var app = document.getElementById("app");
+  function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function on(o) { var n = Date.now(); return o && o.off !== true && (!o.from || n >= Date.parse(o.from)) && (!o.to || n <= Date.parse(o.to)); }
+  function img(p) { return /^(stories|img)\/[\w\-./]+\.(webp|jpe?g|png)$/i.test(p || "") && p.indexOf("..") < 0 ? p : ""; }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function sid(s) { return String(s.id || s.title); }
+
+  var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
+  function season() {
+    var t = (D.themes || []).filter(on)[0], name = t && FX[t.name] ? t.name : "";
+    var root = document.documentElement;
+    if (name) root.setAttribute("data-season", name); else root.removeAttribute("data-season");
+    if (fx === name) return;
+    fx = name;
+    var old = document.querySelector(".fx"); if (old) old.remove();
+    if (!name || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var layer = el("div", "fx");
+    for (var i = 0; i < 16; i++) {
+      var p = el("i", "", FX[name][i % FX[name].length]);
+      p.style.cssText = "left:" + Math.random() * 100 + "%;font-size:" + (10 + Math.random() * 14) + "px;animation-duration:" + (8 + Math.random() * 10) + "s;animation-delay:-" + Math.random() * 15 + "s";
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+  }
+
+  function view(list, i) {
+    var v = el("div", "sv"), timer, left = 0, start;
+    function close() { clearTimeout(timer); v.remove(); draw(); }
+    function go(n) { clearTimeout(timer); if (n < 0) n = 0; if (n >= list.length) return close(); i = n; show(); }
+    function run(ms) { left = ms; start = Date.now(); timer = setTimeout(function () { go(i + 1); }, ms); }
+    function show() {
+      var s = list[i], ms = (s.seconds || 6) * 1000, seen = get("rm_seen");
+      if (seen.indexOf(sid(s)) < 0) { seen.push(sid(s)); try { localStorage.setItem("rm_seen", JSON.stringify(seen.slice(-60))); } catch (e) { } }
+      v.textContent = "";
+      var bars = el("div", "sv-bars");
+      list.forEach(function (_, k) { var b = el("b", k < i ? "done" : k === i ? "now" : ""), f = el("i"); if (k === i) f.style.animationDuration = ms + "ms"; b.appendChild(f); bars.appendChild(b); });
+      if (img(s.image)) { var m = el("img"); m.src = s.image; m.alt = ""; v.appendChild(m); }
+      var tx = el("div", "sv-tx"); tx.appendChild(el("h3", "", s.title)); if (s.text) tx.appendChild(el("p", "", s.text));
+      var x = el("button", "sv-x", "✕"); x.onclick = function (e) { e.stopPropagation(); close(); };
+      v.appendChild(bars); v.appendChild(tx); v.appendChild(x);
+      run(ms);
+    }
+    var down = 0;
+    v.onpointerdown = function (e) { if (e.target.tagName === "BUTTON") return; down = Date.now(); clearTimeout(timer); v.classList.add("pause"); };
+    v.onpointerup = function (e) {
+      if (!down) return;
+      var held = Date.now() - down; down = 0; v.classList.remove("pause");
+      if (held > 250) return run(Math.max(300, left - (Date.now() - held - start)));
+      go(e.clientX > innerWidth / 2 ? i - 1 : i + 1);
+    };
+    v.onpointercancel = function () { if (down) { down = 0; v.classList.remove("pause"); run(3000); } };
+    v.oncontextmenu = function (e) { e.preventDefault(); };
+    document.body.appendChild(v); show();
+  }
+
+  function draw() {
+    var main = app.querySelector("main.wrap"); if (!main || main.querySelector(".sk-card")) return;
+    if (box) box.remove();
+    box = el("div", "live");
+    var h = new Date().getHours();
+    box.appendChild(el("p", "lv-hi", h >= 5 && h < 12 ? "بەیانیت باش ☕ قاوەیەکی گەرم؟" : h >= 12 && h < 17 ? "نیوەڕۆت باش 🥤 شتێکی سارد؟" : "ئێوارەت باش 🌙 بە خێر بێیت"));
+
+    var st = (D.stories || []).filter(on), seen = get("rm_seen");
+    if (st.length) {
+      var row = el("div", "lv-st");
+      st.forEach(function (s, i) {
+        var b = el("button", seen.indexOf(sid(s)) > -1 ? "seen" : ""), r = el("span");
+        if (img(s.image)) { var m = el("img"); m.src = s.image; m.alt = ""; r.appendChild(m); } else r.textContent = s.emoji || "☕";
+        b.appendChild(r); b.appendChild(el("small", "", s.title)); b.onclick = function () { view(st, i); }; row.appendChild(b);
+      });
+      box.appendChild(row);
+    }
+    var t = (D.themes || []).filter(on)[0];
+    if (t && t.title) box.appendChild(el("div", "lv-season", t.title));
+    (D.banners || []).filter(on).forEach(function (a) { box.appendChild(el("div", "lv-ban", "📣 " + a.text)); });
+
+    var top = el("div", "lv-top"), n = 0;
+    (D.top || []).slice(0, 5).forEach(function (name) {
+      var f = Array.prototype.filter.call(main.querySelectorAll(".card .fav"), function (x) { return x.getAttribute("data-n") === name; })[0];
+      if (!f) return;
+      var card = f.closest(".card"), b = el("button"), pic = card.querySelector("img");
+      b.appendChild(el("b", "", ++n)); if (pic) { var m = el("img"); m.src = pic.src; m.alt = ""; b.appendChild(m); }
+      b.appendChild(el("span", "", name)); b.onclick = function () { card.click(); }; top.appendChild(b);
+    });
+    if (n) { box.appendChild(el("h4", "", "🔥 پڕفرۆشەکانی ئەم هەفتەیە")); box.appendChild(top); }
+    main.insertBefore(box, main.firstChild);
+  }
+
+  function load() {
+    fetch("live.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : "{}"; }).then(function (t) {
+      var d = JSON.parse(t), sig = t + JSON.stringify([d.stories, d.banners, d.themes].map(function (a) { return (a || []).map(on); }));
+      D = d; season(); if (sig !== last) { last = sig; draw(); }
+    }).catch(function () { });
+  }
+  new MutationObserver(function () { if (!box || !box.isConnected) { var m = app.querySelector("main.wrap"); if (m && m.querySelector(".card:not(.sk-card)")) draw(); } }).observe(app, { childList: true, subtree: true });
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+})();
