@@ -806,3 +806,59 @@ body.lv-down .fx-hang, body.lv-down .fx-moon {
 html[data-season] body {
     padding-bottom: 64px
 }
+
+/* کارت و پەنجەرەی وردەکاری هەمیشە دیارن */
+#app .card:not(.sk-card), .sheet .sh-body {
+    animation: none !important;
+    opacity: 1 !important
+}
+/* کاتی خوێندنەوەی مینوو: ڕازاندنەوەکان لادەچن و بەفر/کۆنفێتی کاڵ دەبێت */
+.fx-ground, .fx-art, .fx-sleigh, .fx-love, .fx-flag, .fx-lights, .fx canvas {
+    transition: opacity .4s
+}
+
+body.lv-down .fx-ground, body.lv-down .fx-art, body.lv-down .fx-sleigh, body.lv-down .fx-love, body.lv-down .fx-flag, body.lv-down .fx-lights {
+    opacity: 0
+}
+
+body.lv-down .fx canvas {
+    opacity: .18
+}
+
+html[data-season] body {
+    padding-bottom: 0
+}
+
+.fx-music, .fx-snd {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 18px !important
+}
+
+.lv-top button {
+    min-height: 165px
+}
+
+.od-frame {
+    width: 180px;
+    height: 180px;
+    margin: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    font-size: 64px;
+    font-weight: 800;
+    color: #f4ea2a
+}
+
+    .od-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover
+    }
+
+.od-p.win .od-frame {
+    animation: odwin .6s cubic-bezier(.3,1.8,.5,1)
+}
