@@ -78,7 +78,7 @@
         vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
         mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
         fb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
-        tt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></svg>',
+        tt: '<span style="font-size:22px;line-height:1">👻</span>',
         ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
         info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
         copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',
@@ -579,8 +579,8 @@
         }
         if (safeUrl(i.facebook)) quick.push(tile("t-fb", "fb", "فەیسبووک", "بینینی پەیج", safeUrl(i.facebook), true));
         if (safeUrl(i.tiktok)) {
-            var tm = String(i.tiktok).match(/@([\w.]+)/);
-            quick.push(tile("t-tt", "tt", "تیکتۆک", tm ? "@" + tm[1] : "بینینی ئەکاونت", safeUrl(i.tiktok), true, !!tm));
+            var tm = String(i.tiktok).match(/\/add\/([\w.\-]+)/);
+            quick.push(tile("t-tt", "tt", "سناپ چات", tm ? "@" + tm[1] : "بینینی ئەکاونت", safeUrl(i.tiktok), true, !!tm));
         }
         var mapHref = safeUrl(i.map) || (i.address ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(((data.cafe || "") + " " + i.address).trim()) : "");
         if (i.address || mapHref) {

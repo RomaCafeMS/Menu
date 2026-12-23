@@ -2275,3 +2275,8 @@ a.drow:active .dtag.map {
             background: linear-gradient(135deg, var(--yel), var(--lime));
             border-color: transparent;
         }
+
+.t-tt .qi {
+    background: #fffc00 !important;
+    color: #111 !important;
+}
