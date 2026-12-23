@@ -19,7 +19,22 @@
     <script src="theme.js"></script>
     <link rel="preload" href="fonts/noto-sans-arabic-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="app.css">
-    <link rel="stylesheet" href="live.css">
+    <link rel="stylesheet" href="live.css?v=12">
+    <style>
+        /* کارتەکان هەمیشە دەردەکەون */
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
 </head>
 <body>
     <div id="app">
@@ -41,8 +56,8 @@
     </div>
     <noscript><p class="err">بۆ بینینی مینوو JavaScript چالاک بکە.</p></noscript>
     <script src="app.js" defer></script>
-    <script src="fx.js" defer></script>
-    <script src="live.js" defer></script>
+    <script src="fx.js?v=12" defer></script>
+    <script src="live.js?v=12" defer></script>
 </body>
 </html>
 

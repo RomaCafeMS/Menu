@@ -802,3 +802,7 @@ body.lv-down .fx-hang, body.lv-down .fx-moon {
 .fx-hang, .fx-moon {
     transition: opacity .4s
 }
+
+html[data-season] body {
+    padding-bottom: 64px
+}
