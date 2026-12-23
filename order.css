@@ -1,4 +1,4 @@
-.od-bar {
+﻿.od-bar {
     position: fixed;
     right: 10px;
     left: 10px;
@@ -157,4 +157,44 @@
 
 body.od-sheet .od-bar, body.od-sheet .fx-music, body.od-sheet .fx-snd, body.od-sheet .to-top, body.od-sheet .fx {
     display: none !important
+}
+/* ➕ ڕێک لەسەرووی دڵەکە */
+#app .card .od-add {
+    bottom: 56px;
+    inset-inline-end: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 0
+}
+
+#app .card .prices {
+    padding-inline-end: 46px
+}
+
+#app .card {
+    min-height: 116px
+}
+
+    #app .card .info {
+        padding-inline-end: 46px;
+        min-width: 0
+    }
+
+    #app .card .prices {
+        padding-inline-end: 0
+    }
+
+.od-bar {
+    left: 58px;
+    right: 8px
+}
+
+.fx-music, .fx-snd {
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+    left: 8px !important
+}
+
+.to-top {
+    left: auto !important;
+    right: 10px !important
 }
