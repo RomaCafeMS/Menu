@@ -99,3 +99,12 @@
     new MutationObserver(plus).observe(document.getElementById("app"), { childList: true, subtree: true });
     load(); setInterval(function () { if (!document.hidden) load(); }, 90000);
 })();
+/* کاتێک پەنجەرەی کاڵا کراوەیە، دوگمە هەڵواسراوەکان دەشاردرێنەوە تاکو قەبارە و نرخ دانەپۆشن */
+(function () {
+    function check() {
+        var open = !!document.querySelector(".sheet.on");
+        if (open !== document.body.classList.contains("od-sheet")) document.body.classList.toggle("od-sheet", open);
+    }
+    new MutationObserver(check).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    check();
+})();

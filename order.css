@@ -1,14 +1,160 @@
-.od-bar{position:fixed;right:10px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:75;display:flex;gap:8px;justify-content:center}
-.od-bar button,.od-p button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;box-shadow:0 6px 18px #0004}
-#app{padding-bottom:70px}.fx-music,.fx-snd{bottom:150px!important}.to-top{bottom:80px!important}
-.od-add{position:absolute;bottom:10px;inset-inline-end:58px;width:40px;height:40px;border-radius:50%;border:0;background:#8cf04a;color:#0c1735;cursor:pointer}
-.od{position:fixed;inset:0;z-index:990;background:#000a;display:flex;align-items:flex-end;justify-content:center}
-.od-p{width:min(100%,480px);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center}
-.od-p .od-x{align-self:flex-start}.od-p>*{flex:none}
-.od-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card);text-align:start}.od-row b{display:inline-block;min-width:30px;text-align:center}
-.od-p .od-heart.on{background:#ff2d6f;color:#fff}.od-p .od-main{background:linear-gradient(120deg,#f4ea2a,#8cf04a);color:#0c1735;font-weight:700}
-.od-total{font-size:1.3rem;font-weight:700}
-.od-qr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:26px;background:#fff;color:#0c1735;border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f4ea2a,#c8922f,#0a6cf0) border-box}
-.od-qr>img{width:70px;background:#0c1735;border-radius:12px;padding:6px}.od-qr .code{width:min(100%,300px);background:#fff;padding:0;image-rendering:pixelated}
-.od-pic{width:180px;height:180px;object-fit:cover;border-radius:24px;margin:auto}.od-p.win .od-pic{animation:odwin .6s cubic-bezier(.3,1.8,.5,1)}
-@keyframes odwin{from{transform:scale(.6) rotate(-8deg)}}
+.od-bar {
+    position: fixed;
+    right: 10px;
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 75;
+    display: flex;
+    gap: 8px;
+    justify-content: center
+}
+
+    .od-bar button, .od-p button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        padding: 10px 16px;
+        box-shadow: 0 6px 18px #0004
+    }
+
+#app {
+    padding-bottom: 70px
+}
+
+.fx-music, .fx-snd {
+    bottom: 150px !important
+}
+
+.to-top {
+    bottom: 80px !important
+}
+
+.od-add {
+    position: absolute;
+    bottom: 10px;
+    inset-inline-end: 58px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: #8cf04a;
+    color: #0c1735;
+    cursor: pointer
+}
+
+.od {
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    background: #000a;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center
+}
+
+.od-p {
+    width: min(100%,480px);
+    max-height: 90vh;
+    overflow: auto;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 24px 24px 0 0;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center
+}
+
+    .od-p .od-x {
+        align-self: flex-start
+    }
+
+    .od-p > * {
+        flex: none
+    }
+
+.od-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--card);
+    text-align: start
+}
+
+    .od-row b {
+        display: inline-block;
+        min-width: 30px;
+        text-align: center
+    }
+
+.od-p .od-heart.on {
+    background: #ff2d6f;
+    color: #fff
+}
+
+.od-p .od-main {
+    background: linear-gradient(120deg,#f4ea2a,#8cf04a);
+    color: #0c1735;
+    font-weight: 700
+}
+
+.od-total {
+    font-size: 1.3rem;
+    font-weight: 700
+}
+
+.od-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 26px;
+    background: #fff;
+    color: #0c1735;
+    border: 6px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f4ea2a,#c8922f,#0a6cf0) border-box
+}
+
+    .od-qr > img {
+        width: 70px;
+        background: #0c1735;
+        border-radius: 12px;
+        padding: 6px
+    }
+
+    .od-qr .code {
+        width: min(100%,300px);
+        background: #fff;
+        padding: 0;
+        image-rendering: pixelated
+    }
+
+.od-pic {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 24px;
+    margin: auto
+}
+
+.od-p.win .od-pic {
+    animation: odwin .6s cubic-bezier(.3,1.8,.5,1)
+}
+
+@keyframes odwin {
+    from {
+        transform: scale(.6) rotate(-8deg)
+    }
+}
+
+body.od-sheet .od-bar, body.od-sheet .fx-music, body.od-sheet .fx-snd, body.od-sheet .to-top, body.od-sheet .fx {
+    display: none !important
+}
