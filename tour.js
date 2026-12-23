@@ -1,58 +1,81 @@
-/* ڕێنیشاندەری «؟»: یەک جار خۆکارانە بۆ سەردانی نوێ، دواتر تەنها بە دوگمە */
+/* ڕێنمایی «؟»: دیمەنی جوڵاو بۆ هەر کارێک. یەک جار خۆکارانە، دواتر تەنها بە دوگمە */
 (function () {
-  "use strict";
-  var STEPS = [
-    [null, "👋", "بەخێربێیت بۆ ڕۆما کافێ", "لە چەند چرکەیەکدا فێری مینووەکە دەبیت."],
-    ["#app .cats", "🗂️", "بەشەکان", "دەستلێدان لە هەر بەشێک دەتباتە کاڵاکانی. دەتوانیت لە سەرەوە بگەڕێیت."],
-    ["#app .card:not(.sk-card)", "➕", "هەڵبژاردن", "➕ دەیخاتە لیستەکەت، ♡ دەیپارێزێت. دەستلێدانی کارت وردەکاری و قەبارە دەکاتەوە."],
-    [".od-bar button:nth-child(2)", "🧾", "لیستەکەم", "ژمارە و کۆی نرخ ببینە، پاشان «دروستکردنی QR» دابگرە."],
-    [".od-bar button:nth-child(1)", "🎲", "نازانم چی بخۆم", "دڵنیا نیت؟ با ئێمە شتێکت بۆ هەڵبژێرین."],
-    [null, "📱", "QR ـەکە پیشانی کاپتن بدە", "سکانی دەکات و داواکارییەکەت دەگاتە مێزەکەت. نۆشی گیانت!"]
-  ];
-  var css = document.createElement("style");
-  css.textContent = ".tr{position:fixed;inset:0;z-index:995}.tr-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 3px #f4ea2a,0 0 0 9999px #040816d9;transition:all .35s cubic-bezier(.3,1,.4,1);pointer-events:none}" +
-    ".tr-card{position:fixed;left:12px;right:12px;max-width:420px;margin:auto;padding:18px;border-radius:24px;background:#fff;color:#0c1735;text-align:center;box-shadow:0 20px 60px #0008;animation:tr-in .3s}" +
-    "@keyframes tr-in{from{transform:translateY(14px);opacity:0}}.tr-card i{font-style:normal;font-size:40px}.tr-card h3{margin:4px 0;font-size:19px}.tr-card p{margin:0 0 12px;line-height:1.8;color:#46527a}" +
-    ".tr-dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.tr-dots b{width:7px;height:7px;border-radius:9px;background:#d5dbec;transition:width .3s}.tr-dots b.on{width:24px;background:#0a6cf0}" +
-    ".tr-row{display:flex;gap:8px}.tr-row button{flex:1;font:inherit;font-weight:700;padding:11px;border:0;border-radius:14px;cursor:pointer;background:#eef1f9;color:#0c1735}.tr-row button.go{flex:2;background:linear-gradient(120deg,#f4ea2a,#8cf04a)}";
-  document.head.appendChild(css);
-  var box;
-  function el(t, c, x, fn) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (fn) n.onclick = fn; return n; }
-  function close() { if (box) box.remove(); box = null; window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function show(i) {
-    if (!box) { box = el("div", "tr"); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); document.body.appendChild(box); }
-    var s = STEPS[i], t = s[0] && document.querySelector(s[0]), last = i === STEPS.length - 1;
-    box.textContent = "";
-    var hole = el("div", "tr-hole"), card = el("div", "tr-card"), dots = el("div", "tr-dots"), row = el("div", "tr-row");
-    STEPS.forEach(function (_, k) { dots.appendChild(el("b", k === i ? "on" : "")); });
-    row.appendChild(el("button", "", i ? "گەڕانەوە" : "دواتر", function () { if (i) show(i - 1); else close(); }));
-    row.appendChild(el("button", "go", last ? "دەست پێ بکە ✓" : "دواتر ◀".replace("دواتر", "بەردەوامبە"), function () { if (last) close(); else show(i + 1); }));
-    card.appendChild(el("i", "", s[1])); card.appendChild(el("h3", "", s[2])); card.appendChild(el("p", "", s[3])); card.appendChild(dots); card.appendChild(row);
-    if (i && !last) card.appendChild(el("small", "", "✕ داخستن", close));
-    box.appendChild(hole); box.appendChild(card);
-    if (t && t.matches(".card")) window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "instant" });
-    var r = t && t.getBoundingClientRect();
-    if (!r || !r.width) { hole.style.cssText = "left:50%;top:50%;width:0;height:0;box-shadow:0 0 0 9999px #040816d9"; card.style.top = "22vh"; return; }
-    hole.style.cssText = "left:" + (r.left - 4) + "px;top:" + (r.top - 4) + "px;width:" + (r.width + 8) + "px;height:" + (r.height + 8) + "px";
-    /* کارتەکە هەمیشە بەتەواوی لەناو شاشە دەمێنێتەوە */
-    var h = card.offsetHeight, below = r.bottom + 16, above = r.top - h - 16;
-    card.style.top = Math.max(8, below + h <= innerHeight - 8 ? below : above >= 8 ? above : innerHeight - h - 8) + "px";
-  }
-  var tries = 0;
-  function setup() {
-    var snd = document.querySelector('#app .icon-btn[aria-label="دەنگ"]');
-    if (snd && !snd.parentNode.querySelector(".tr-q")) {
-      var q = el("button", "icon-btn tr-q", "؟", function () { show(0); });
-      q.type = "button"; q.setAttribute("aria-label", "ڕێنمایی"); q.style.cssText = "font-size:22px;font-weight:800";
-      snd.parentNode.insertBefore(q, snd);
+    "use strict";
+    var card = function (extra) { return "<div class='d-card'><span class='d-img'>☕</span><span class='d-tx'><b>ئایس لاتێ</b><small>3,000 دینار</small></span>" + extra + "</div>"; };
+    var STEPS = [
+        ["بەخێربێیت ☕", "مینووی ڕۆما کافێ لە مۆبایلەکەتدا. با لە چەند چرکەیەکدا پیشانت بدەین.", "<div class='d-hero'>☕</div>"],
+        ["کاڵا بدۆزەرەوە", "بەشێک هەڵبژێرە یان ناوی کاڵاکە بنووسە.", "<div class='d-search'>🔍 <span class='d-type'>لاتێ...</span></div><div class='d-chips'><i>سارد</i><i>گەرم</i><i>شیرینی</i></div>"],
+        ["زیادکردن بۆ لیست", "➕ دابگرە. ئەگەر چەند قەبارەی هەبوو، دانەیەک هەڵبژێرە.", card("<span class='d-plus'>➕</span>") + "<div class='d-sizes'><i>بچووک 3,000</i><i class='pick'>گەورە 4,000 ❤</i></div><span class='d-tap a'>👆</span>"],
+        ["دڵخوازەکانت", "♡ دابگرە تا دواتر خێرا بیدۆزیتەوە، لە «دڵخوازەکانم».", card("<span class='d-heart'><u>♡</u><s>❤</s></span>") + "<span class='d-tap b'>👆</span>"],
+        ["QR دروست بکە", "لە خوارەوە «🧾 لیستەکەم» بکەرەوە، ژمارەکان ببینە و «دروستکردنی QR» دابگرە.", "<div class='d-list'><p><span>ئایس لاتێ ×2</span><b>6,000</b></p><p><span>کێک ×1</span><b>2,500</b></p><div class='d-make'>✨ دروستکردنی QR</div></div><div class='d-qr'></div>"],
+        ["پیشانی کاپتنی بدە", "کاپتن سکانی دەکات و داواکارییەکەت دەگاتە مێزەکەت.", "<div class='d-scan'><div class='d-qr on'></div><span></span></div><div class='d-ok'>✓ وەرگیرا</div>"],
+        ["زانیاری کافێ", "لە خوارەوەی مینوو: وایفای، کاتی دەوام، تەلەفۆن، ناونیشان و سۆشیال میدیا.", "<div class='d-info'><i>📶<small>وایفای</small></i><i>🕒<small>دەوام</small></i><i>📞<small>پەیوەندی</small></i><i>📍<small>شوێن</small></i><i>📸<small>سۆشیال</small></i></div>"]
+    ];
+    var css = document.createElement("style");
+    css.textContent = [
+        ".tr{position:fixed;inset:0;z-index:995;background:#030716b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;animation:tr-fade .3s}",
+        ".tr-sheet{width:min(100%,460px);max-height:96vh;overflow:auto;border-radius:32px 32px 0 0;background:linear-gradient(180deg,#17245a,#0a1130);color:#fff;padding:14px 20px calc(20px + env(safe-area-inset-bottom));text-align:center;animation:tr-up .45s cubic-bezier(.2,.9,.3,1)}",
+        ".tr-top{display:flex;align-items:center;gap:10px}.tr-bar{flex:1;display:flex;gap:4px}.tr-bar i{flex:1;height:4px;border-radius:4px;background:#ffffff22}.tr-bar i.on{background:linear-gradient(90deg,#8cf04a,#f4ea2a)}",
+        ".tr button{font:inherit;cursor:pointer;border:0;color:#fff;background:#ffffff14}.tr-top button{padding:5px 12px;border-radius:20px;font-size:13px}",
+        ".tr-stage{position:relative;height:230px;margin:14px 0;border-radius:26px;background:radial-gradient(circle at 50% 20%,#2b47a8,#0c1540);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;animation:tr-in .4s}",
+        ".tr h3{margin:0 0 4px;font-size:21px;color:#fff}.tr p.tr-text{margin:0 auto 16px;max-width:340px;min-height:54px;line-height:1.8;color:#c3cdf5}",
+        ".tr-row{display:flex;gap:10px}.tr-row button{padding:14px;border-radius:18px;font-weight:700}.tr-row .go{flex:1;background:linear-gradient(120deg,#f4ea2a,#8cf04a);color:#0c1735}",
+        ".d-hero{font-size:96px;animation:float 2s ease-in-out infinite alternate}",
+        ".d-search{width:80%;padding:12px;border-radius:16px;background:#fff;color:#0c1735;text-align:start}.d-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:type 2.4s steps(7) infinite}",
+        ".d-chips,.d-sizes{display:flex;gap:8px}.d-chips i,.d-sizes i{font-style:normal;padding:8px 14px;border-radius:14px;background:#ffffff1f;animation:chip 3s infinite}.d-chips i:nth-child(2){animation-delay:1s}.d-chips i:nth-child(3){animation-delay:2s}",
+        ".d-card{display:flex;align-items:center;gap:12px;width:84%;padding:12px;border-radius:20px;background:#fff;color:#0c1735;text-align:start}.d-img{font-size:34px}.d-tx{flex:1}.d-tx b,.d-tx small{display:block}",
+        ".d-plus{width:42px;height:42px;border-radius:50%;background:#8cf04a;display:grid;place-items:center;animation:press 2.6s infinite}.d-sizes i{animation:none;opacity:0;animation:show 2.6s infinite}.d-sizes .pick{background:#ff2d6f}",
+        ".d-heart{position:relative;width:42px;height:42px;font-size:30px}.d-heart u,.d-heart s{position:absolute;inset:0;text-decoration:none}.d-heart s{color:#ff2d6f;opacity:0;animation:show 2.6s infinite}",
+        ".d-tap{position:absolute;font-size:38px;animation:tap 2.6s infinite}.d-tap.a{left:11%;top:40%}.d-tap.b{left:11%;top:54%}",
+        ".d-list{position:absolute;width:80%;padding:14px;border-radius:20px;background:#fff;color:#0c1735;animation:hide 5s infinite}.d-list p{display:flex;justify-content:space-between;margin:4px 0}.d-make{margin-top:8px;padding:10px;border-radius:14px;background:#8cf04a;font-weight:700;animation:press 5s infinite}",
+        ".d-qr{width:150px;height:150px;border-radius:18px;background:#fff;padding:8px}.d-qr img{width:100%;height:100%;image-rendering:pixelated}.d-qr:not(.on){opacity:0;animation:qr 5s infinite}",
+        ".d-scan{position:relative;padding:14px;border:4px solid #8cf04a;border-radius:24px}.d-scan span{position:absolute;left:8px;right:8px;top:12px;height:3px;background:#f4ea2a;box-shadow:0 0 14px 4px #f4ea2a99;animation:scan 1.6s ease-in-out infinite alternate}.d-ok{padding:4px 16px;border-radius:20px;background:#0f9d58;animation:show 3.2s infinite}",
+        ".d-info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 16px}.d-info i{font-style:normal;font-size:30px;width:86px;padding:12px 0;border-radius:20px;background:#ffffff17;animation:pop .5s both}.d-info small{display:block;font-size:12px}",
+        ".d-info i:nth-child(2){animation-delay:.1s}.d-info i:nth-child(3){animation-delay:.2s}.d-info i:nth-child(4){animation-delay:.3s}.d-info i:nth-child(5){animation-delay:.4s}",
+        "@keyframes tr-fade{from{opacity:0}}@keyframes tr-up{from{transform:translateY(100%)}}@keyframes tr-in{from{opacity:0;transform:scale(.95)}}@keyframes float{to{transform:translateY(-14px)}}@keyframes type{from{width:0}60%,100%{width:4.5em}}",
+        "@keyframes chip{0%,30%{background:#f4ea2a;color:#0c1735}34%,100%{background:#ffffff1f;color:#fff}}@keyframes press{30%{transform:scale(.86)}38%{transform:scale(1.08)}}@keyframes show{0%,32%{opacity:0;transform:translateY(8px)}45%,92%{opacity:1;transform:none}}",
+        "@keyframes tap{0%{transform:translate(30px,60px);opacity:0}20%{opacity:1}30%{transform:scale(.85)}45%{transform:none;opacity:1}65%,100%{opacity:0}}@keyframes hide{0%,40%{opacity:1}48%,92%{opacity:0;transform:scale(.8)}}@keyframes qr{0%,44%{opacity:0;transform:scale(.4)}54%,92%{opacity:1;transform:none}}@keyframes scan{to{top:calc(100% - 16px)}}@keyframes pop{from{opacity:0;transform:scale(.4)}}",
+        "@media (max-height:640px){.tr-stage{height:190px}}"
+    ].join("");
+    document.head.appendChild(css);
+    var box, step = 0, x0 = null;
+    function el(t, c, x, fn) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; if (fn) n.onclick = fn; return n; }
+    function close() { if (box) box.remove(); box = null; }
+    function show(i) {
+        if (i < 0 || i >= STEPS.length) return;
+        if (!box) {
+            box = el("div", "tr"); box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+            box.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
+            box.ontouchend = function (e) { var d = x0 === null ? 0 : e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60) show(step + (d > 0 ? 1 : -1)); };
+            document.body.appendChild(box);
+        } else box.style.animation = "none";
+        var first = !box.firstChild, s = STEPS[i], last = i === STEPS.length - 1; step = i; box.textContent = "";
+        var sheet = el("div", "tr-sheet"), top = el("div", "tr-top"), bar = el("div", "tr-bar"), stage = el("div", "tr-stage"), row = el("div", "tr-row");
+        if (!first) sheet.style.animation = "none";
+        STEPS.forEach(function (_, k) { bar.appendChild(el("i", k <= i ? "on" : "")); });
+        top.appendChild(bar); top.appendChild(el("button", "tr-skip", "دواتر ✕", close));
+        stage.innerHTML = s[2];   /* دەقی نەگۆڕی خۆمان، هیچ داتایەکی دەرەکی تێدا نییە */
+        var qr = stage.querySelector(".d-qr");
+        if (qr && window.qrcode) { var q = window.qrcode(0, "M"); q.addData(location.href.split("?")[0]); q.make(); var m = el("img"); m.src = q.createDataURL(4, 0); m.alt = "QR"; qr.appendChild(m); }
+        if (i) row.appendChild(el("button", "", "گەڕانەوە", function () { show(i - 1); }));
+        row.appendChild(el("button", "go", last ? "دەست پێ بکە ✓" : "بەردەوامبە", function () { if (last) close(); else show(i + 1); }));
+        sheet.appendChild(top); sheet.appendChild(stage); sheet.appendChild(el("h3", "", s[0])); sheet.appendChild(el("p", "tr-text", s[1])); sheet.appendChild(row);
+        box.appendChild(sheet);
     }
-  }
-  new MutationObserver(setup).observe(document.getElementById("app"), { childList: true, subtree: true });
-  setup();
-  var wait = setInterval(function () {
-    if (++tries > 20) return clearInterval(wait);
-    if (!document.querySelector("#app .card:not(.sk-card)") || !document.querySelector(".od-bar") || document.querySelector(".sheet.on,.sv,.od")) return;
-    clearInterval(wait);
-    try { if (!localStorage.getItem("rm_tour")) { localStorage.setItem("rm_tour", "1"); show(0); } } catch (e) { }
-  }, 600);
+    function setup() {
+        var snd = document.querySelector('#app .icon-btn[aria-label="دەنگ"]');
+        if (snd && !snd.parentNode.querySelector(".tr-q")) {
+            var q = el("button", "icon-btn tr-q", "؟", function () { show(0); });
+            q.type = "button"; q.setAttribute("aria-label", "ڕێنمایی"); q.style.cssText = "font-size:22px;font-weight:800";
+            snd.parentNode.insertBefore(q, snd);
+        }
+    }
+    new MutationObserver(setup).observe(document.getElementById("app"), { childList: true, subtree: true });
+    setup();
+    var tries = 0, wait = setInterval(function () {
+        if (++tries > 20) return clearInterval(wait);
+        if (!document.querySelector("#app .card:not(.sk-card)") || document.querySelector(".sheet.on,.sv,.od")) return;
+        clearInterval(wait);
+        try { if (!localStorage.getItem("rm_tour")) { localStorage.setItem("rm_tour", "1"); show(0); } } catch (e) { }
+    }, 600);
 })();
