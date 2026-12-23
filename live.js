@@ -10,18 +10,44 @@
     function vid(p) { return /\.(mp4|webm)$/i.test(p || ""); }
     function sid(s) { return String(s.id || s.title); }
 
-    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
+    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], jli: ["✨"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
     function season() {
         var t = (D.themes || []).filter(on)[0], name = t && FX[t.name] ? t.name : "";
         var root = document.documentElement;
+        var pic = name && img(t.image);
+        if (pic) root.style.setProperty("--hero", "linear-gradient(#0007,#0002),url('" + pic + "') center/cover"); else root.style.removeProperty("--hero");
+        music();
         if (name) root.setAttribute("data-season", name); else root.removeAttribute("data-season");
         if (fx === name || !window.RomaFx) return;
         fx = name; window.RomaFx(name);
     }
 
+    var song = new Audio(), note, started = false, muted = false;
+    try { muted = localStorage.getItem("rm_music") === "off"; } catch (e) { }
+    song.loop = true; song.volume = 0.35;
+    function sync() {
+        if (!note) return;
+        note.textContent = muted || song.paused ? "🔇" : "🎶";
+    }
+    function start() { if (!muted && note && !document.hidden && !document.querySelector(".sv")) { var p = song.play(); if (p) p.then(sync).catch(sync); } }
+    function music() {
+        var m = (D.music || []).filter(function (x) { return on(x) && /^stories\/[\w-]+\.(mp3|m4a)$/i.test(x.image || ""); })[0];
+        if (!m) { song.pause(); if (note) note.remove(); note = null; return; }
+        if (!note) {
+            note = el("button", "fx-music", "🔇"); note.setAttribute("aria-label", "گۆرانی");
+            note.onclick = function () { muted = !song.paused; try { localStorage.setItem("rm_music", muted ? "off" : "on"); } catch (e) { } if (muted) song.pause(); else start(); sync(); };
+            document.body.appendChild(note);
+        }
+        if (song.getAttribute("src") !== m.image) { song.src = m.image; if (started) start(); }
+        sync();
+    }
+    document.addEventListener("click", function (e) { if (!started && note) { started = true; if (e.target !== note) start(); } });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) song.pause(); else if (started) start(); });
+    song.onpause = song.onplay = sync;
+
     function view(list, i) {
         var v = el("div", "sv"), timer, left = 0, start;
-        function close() { clearTimeout(timer); v.remove(); draw(); }
+        function close() { clearTimeout(timer); v.remove(); draw(); if (started) start(); }
         function go(n) { clearTimeout(timer); if (n < 0) n = 0; if (n >= list.length) return close(); i = n; show(); }
         function run(ms) { left = ms; start = Date.now(); timer = setTimeout(function () { go(i + 1); }, ms); }
         function show() {
@@ -52,7 +78,7 @@
         };
         v.onpointercancel = function () { if (down) { down = 0; v.classList.remove("pause"); run(3000); } };
         v.oncontextmenu = function (e) { e.preventDefault(); };
-        document.body.appendChild(v); show();
+        song.pause(); document.body.appendChild(v); show();
     }
 
     function draw() {
@@ -73,7 +99,7 @@
             box.appendChild(row);
         }
         var t = (D.themes || []).filter(on)[0];
-        if (t && t.title) box.appendChild(el("div", "lv-season", t.title));
+        if (t && t.title) { var card = el("div", "lv-season", t.title); if (t.text) card.appendChild(el("p", "", t.text)); box.appendChild(card); }
         (D.banners || []).filter(on).forEach(function (a) { box.appendChild(el("div", "lv-ban", "📣 " + a.text)); });
 
         var top = el("div", "lv-top"), n = 0;
@@ -90,7 +116,7 @@
 
     function load() {
         fetch("live.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : "{}"; }).then(function (t) {
-            var d = JSON.parse(t), sig = t + JSON.stringify([d.stories, d.banners, d.themes].map(function (a) { return (a || []).map(on); }));
+            var d = JSON.parse(t), sig = t + JSON.stringify([d.stories, d.banners, d.themes, d.music].map(function (a) { return (a || []).map(on); }));
             D = d; season(); if (sig !== last) { last = sig; draw(); }
         }).catch(function () { });
     }

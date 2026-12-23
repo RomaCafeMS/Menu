@@ -1,6 +1,6 @@
 /* Service Worker: دوای یەکەم کردنەوە، مینوو لە ئینتەرنێتی لاوازیش دەکرێتەوە */
 "use strict";
-var V = "rm-v6";
+var V = "rm-v7";
 var SHELL = ["./", "index.html", "app.css", "app.js", "live.css", "live.js", "fx.js", "theme.js", "icon.svg", "logo.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "fonts/noto-sans-arabic-arabic-wght-normal.woff2", "fonts/noto-sans-arabic-latin-wght-normal.woff2"];
 
 self.addEventListener("install", function (e) {
@@ -49,7 +49,7 @@ self.addEventListener("fetch", function (e) {
         return;
     }
     var p = url.pathname;
-    if (/\.(mp4|webm)$/.test(p)) return;
+    if (/\.(mp4|webm|mp3|m4a)$/.test(p)) return;
     if (/(menu|live)\.json$/.test(p) || req.mode === "navigate") e.respondWith(networkFirst(req));
     else if (/\/(img|fonts)\//.test(p)) e.respondWith(cacheFirst(req));
     else e.respondWith(staleWhileRevalidate(req));

@@ -479,3 +479,80 @@ html[data-season="party"] .card {
     object-fit: cover;
     pointer-events: none
 }
+
+.lv-st span {
+    overflow: hidden;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(#000,#000)
+}
+
+.lv-season p {
+    margin: 6px 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.8
+}
+
+.fx-ground {
+    height: 58px
+}
+
+.fx-art {
+    position: absolute;
+    bottom: 0;
+    height: 130px
+}
+
+    .fx-art svg {
+        height: 100%;
+        display: block
+    }
+
+    .fx-art .fl {
+        transform-origin: 50% 100%;
+        animation: flame .4s ease-in-out infinite alternate
+    }
+
+    .fx-art .fl2 {
+        animation-duration: .27s
+    }
+
+    .fx-art .wave {
+        transform-origin: left center;
+        animation: wave 1.6s ease-in-out infinite alternate
+    }
+
+@keyframes wave {
+    from {
+        transform: skewY(-6deg) scaleX(.94)
+    }
+
+    to {
+        transform: skewY(6deg)
+    }
+}
+
+.fx-music {
+    position: fixed;
+    left: 14px;
+    bottom: 152px;
+    z-index: 70;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--acc,#f4ea2a);
+    background: var(--card);
+    font-size: 22px
+}
+
+html[data-season="jli"][data-season] {
+    --bg: #1c0f14;
+    --card: #35192a;
+    --acc: #f5b82e;
+    --hero: repeating-linear-gradient(90deg,#8e1b4a 0 22px,#f5b82e 22px 26px,#14735a 26px 48px,#f5b82e 48px 52px)
+}
+
+html[data-season="jli"] .hero-in {
+    background: #000b;
+    border-radius: 18px
+}
