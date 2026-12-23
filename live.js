@@ -10,7 +10,7 @@
     function vid(p) { return /\.(mp4|webm)$/i.test(p || ""); }
     function sid(s) { return String(s.id || s.title); }
 
-    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], jli: ["✨"], birthday: ["🎈", "✨", "🎁"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
+    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], jli: ["✨"], love: ["❤"], birthday: ["🎈", "✨", "🎁"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
     function season() {
         var t = (D.themes || []).filter(on)[0], name = t && FX[t.name] ? t.name : "";
         var root = document.documentElement;

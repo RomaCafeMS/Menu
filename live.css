@@ -741,3 +741,56 @@ html[data-season="birthday"][data-season] {
         position: relative;
         z-index: 80
     }
+
+html[data-season="love"][data-season] {
+    --bg: #1f0612;
+    --card: #3b0f25;
+    --acc: #ff7aa8;
+    --hero: radial-gradient(circle at 25% 0,#ff5c8a,#a1134f 45%,#3b0a22)
+}
+
+html[data-season="love"] .card {
+    border: 1px solid #ff7aa866;
+    box-shadow: 0 8px 24px #ff2d6f26
+}
+
+.fx .fx-love i {
+    position: absolute;
+    bottom: -50px;
+    animation: rise linear infinite
+}
+
+@keyframes rise {
+    0% {
+        transform: translate(0,0);
+        opacity: 0
+    }
+
+    10% {
+        opacity: .9
+    }
+
+    50% {
+        transform: translate(24px,-55vh)
+    }
+
+    100% {
+        transform: translate(-18px,-112vh);
+        opacity: 0
+    }
+}
+
+.fx-art .beat {
+    transform-origin: 70px 70px;
+    animation: beat 1.1s ease-in-out infinite
+}
+
+@keyframes beat {
+    15%,45% {
+        transform: scale(1.12)
+    }
+
+    30% {
+        transform: scale(1)
+    }
+}

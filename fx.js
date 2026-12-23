@@ -2,8 +2,8 @@
 (function () {
     "use strict";
     var root, raf, au, btn;
-    var SKY = { newyear: "snow", newroz: "ember", eid: "fire", adha: "fire", flag: "conf", party: "conf", jli: "conf", birthday: "conf" };
-    var TUNE = { newyear: "E4 E4 E4- E4 E4 E4- E4 G4 C4 D4 E4=", newroz: "A4 C5 D5 E5- D5 C5 D5 E5 A4=", eid: "D5 F5 A5- G5 F5 E5 D5=", adha: "D5 F5 A5- G5 F5 E5 D5=", birthday: "G4 G4 A4- G4- C5- B4= G4 G4 A4- G4- D5- C5=", jli: "A4 C5 E5- D5 C5 A4=", flag: "C4 E4 G4 C5- G4 C5=", party: "G4 G4 C5 E5 G5- E5 G5=" };
+    var SKY = { newyear: "snow", newroz: "ember", eid: "fire", adha: "fire", flag: "conf", party: "conf", jli: "conf", love: "fire", birthday: "conf" };
+    var TUNE = { newyear: "E4 E4 E4- E4 E4 E4- E4 G4 C4 D4 E4=", newroz: "A4 C5 D5 E5- D5 C5 D5 E5 A4=", eid: "D5 F5 A5- G5 F5 E5 D5=", adha: "D5 F5 A5- G5 F5 E5 D5=", birthday: "G4 G4 A4- G4- C5- B4= G4 G4 A4- G4- D5- C5=", love: "E4 G4 C5- B4 A4 G4- A4 G4 E4 F4 G4=", jli: "A4 C5 E5- D5 C5 A4=", flag: "C4 E4 G4 C5- G4 C5=", party: "G4 G4 C5 E5 G5- E5 G5=" };
     function el(c, t, css) { var n = document.createElement("div"); n.className = c; if (t) n.innerHTML = t; if (css) n.style.cssText = css; return n; }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function play(name) {
@@ -69,7 +69,13 @@
             if (name === "newroz") { art(fire, "left:50%;margin-left:-60px"); art(flag, "left:2%"); art(flag, "right:2%"); }
             else if (name === "flag") { art(flag, "left:2%;height:220px"); art(flag, "right:2%;height:220px"); }
             else if (name === "jli") { art(man, "left:3%"); art(woman, "left:18%"); art(woman, "right:18%"); art(man, "right:3%"); }
-            else if (name === "birthday") {
+            else if (name === "love") {
+                var hs = "", icons = ["❤️", "💖", "💕", "🌹", "💘"];
+                for (var j = 0; j < 18; j++) hs += "<i style='left:" + rnd(2, 94) + "%;font-size:" + rnd(16, 36) + "px;animation-duration:" + rnd(7, 14) + "s;animation-delay:-" + rnd(0, 14) + "s'>" + icons[j % 5] + "</i>";
+                add("fx-love", hs);
+                art("<svg viewBox='0 0 140 130'><g class='beat'><path fill='#ff2d6f' d='M70 118C-20 62 18-6 70 34C122-6 160 62 70 118Z'/><path fill='#ff8fb3' d='M32 34Q44 20 58 30Q38 34 30 52Q24 44 32 34Z'/></g></svg>", "left:50%;margin-left:-55px;height:105px");
+                add("fx-ground", "<span style='left:4%'>🌹🌹</span><span style='left:22%'>🕯️</span><span style='right:22%'>🕯️</span><span style='right:4%'>🌹💐</span>");
+            } else if (name === "birthday") {
                 hang("🎈", "fx-hang");
                 var cake = "<svg viewBox='0 0 120 130'><path stroke='#fff' stroke-width='5' d='M36 46V28M60 46V22M84 46V28'/><g fill='#ffb300'><ellipse class='fl' cx='36' cy='20' rx='5' ry='9'/><ellipse class='fl fl2' cx='60' cy='13' rx='5' ry='9'/><ellipse class='fl' cx='84' cy='20' rx='5' ry='9'/></g><rect x='24' y='44' width='72' height='34' rx='8' fill='#ff7eb6'/><rect x='10' y='76' width='100' height='46' rx='10' fill='#8e5bd9'/><path stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none' d='M28 50q8 12 16 0t16 0t16 0t16 0M16 84q11 14 22 0t22 0t22 0t22 0'/></svg>";
                 art(cake, "left:50%;margin-left:-60px"); add("fx-ground", "<span style='left:5%'>🎁</span><span style='left:18%'>🎉</span><span style='right:18%'>🥳</span><span style='right:5%'>🎁</span>");
