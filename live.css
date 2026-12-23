@@ -556,3 +556,188 @@ html[data-season="jli"] .hero-in {
     background: #000b;
     border-radius: 18px
 }
+
+.lv-st span {
+    position: relative
+}
+
+    .lv-st span > img, .lv-st span > video {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 66px;
+        height: 66px;
+        max-width: none;
+        object-fit: cover;
+        border-radius: 50%
+    }
+
+body.has-music .fx-snd {
+    display: none
+}
+
+body.has-music .fx-music {
+    bottom: 90px
+}
+
+.fx .fx-hang i {
+    font-size: 22px
+}
+
+.fx-hang svg {
+    width: 18px
+}
+
+.fx-moon {
+    top: 9%;
+    left: 4%;
+    font-size: 42px
+}
+
+.fx-ground .hop {
+    animation: hop 1s ease-in-out infinite alternate
+}
+
+@keyframes hop {
+    to {
+        transform: translateY(-10px)
+    }
+}
+
+html[data-season="flag"][data-season] {
+    --hero: url(flag.svg) center/cover
+}
+
+html[data-season="flag"] .hero-in {
+    background: #0006
+}
+
+html[data-season="birthday"][data-season] {
+    --bg: #1a0f33;
+    --card: #2e1b57;
+    --acc: #ffd166;
+    --hero: radial-gradient(circle at 20% 20%,#ff7eb6,#8e5bd9 45%,#2e1b57)
+}
+
+.lv-flag {
+    display: block;
+    width: min(100%,360px);
+    aspect-ratio: 3/2;
+    margin: 12px auto;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #0008
+}
+
+.lv-adha {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 16px;
+    text-align: center;
+    line-height: 2.1;
+    background: linear-gradient(120deg,#7a4b12,#b8862f);
+    color: #fff;
+    font-weight: 700
+}
+
+.lv-offer {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 12px 0;
+    padding: 16px;
+    border-radius: 20px;
+    color: #fff;
+    background: linear-gradient(120deg,#d6246e,#ff7a18)
+}
+
+    .lv-offer::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 60px;
+        left: -90px;
+        background: #fff5;
+        transform: skewX(-20deg);
+        animation: shine 3.5s infinite
+    }
+
+@keyframes shine {
+    60%,100% {
+        left: 120%
+    }
+}
+
+.lv-offer i {
+    font-style: normal;
+    font-size: 42px;
+    animation: hop .9s ease-in-out infinite alternate
+}
+
+.lv-offer em, .lv-offer b, .lv-offer small {
+    display: block
+}
+
+.lv-offer em {
+    font-style: normal;
+    font-size: 12px;
+    opacity: .85
+}
+
+.lv-offer b {
+    font-size: 1.15rem
+}
+
+.lv-top {
+    display: block;
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    touch-action: pan-y
+}
+
+    .lv-top button {
+        position: absolute;
+        top: 14px;
+        left: 50%;
+        width: 140px;
+        margin-left: -70px;
+        border: 1px solid var(--acc);
+        box-shadow: 0 10px 24px #0007;
+        transition: transform .8s,opacity .8s
+    }
+
+    .lv-top b {
+        color: #0c1735
+    }
+
+.dev {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 26px 0 10px
+}
+
+.dev-logo {
+    width: 210px;
+    border-radius: 16px
+}
+
+.dev-me {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0a6cf0;
+    cursor: pointer;
+    transition: transform .45s cubic-bezier(.3,1.6,.5,1)
+}
+
+    .dev-me.big {
+        transform: scale(2.2);
+        position: relative;
+        z-index: 80
+    }

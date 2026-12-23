@@ -10,7 +10,7 @@
     function vid(p) { return /\.(mp4|webm)$/i.test(p || ""); }
     function sid(s) { return String(s.id || s.title); }
 
-    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], jli: ["✨"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
+    var FX = { newyear: ["❄", "✦", "❅"], newroz: ["🌷", "🔥", "🌼"], eid: ["🌙", "✨", "⭐"], adha: ["🕌", "✨", "🌙"], jli: ["✨"], birthday: ["🎈", "✨", "🎁"], flag: ["☀️"], party: ["🎉", "🎈", "🎊"] };
     function season() {
         var t = (D.themes || []).filter(on)[0], name = t && FX[t.name] ? t.name : "";
         var root = document.documentElement;
@@ -32,11 +32,11 @@
     function start() { if (!muted && note && !document.hidden && !document.querySelector(".sv")) { var p = song.play(); if (p) p.then(sync).catch(sync); } }
     function music() {
         var m = (D.music || []).filter(function (x) { return on(x) && /^stories\/[\w-]+\.(mp3|m4a)$/i.test(x.image || ""); })[0];
-        if (!m) { song.pause(); if (note) note.remove(); note = null; return; }
+        if (!m) { song.pause(); if (note) note.remove(); note = null; document.body.classList.remove("has-music"); return; }
         if (!note) {
             note = el("button", "fx-music", "🔇"); note.setAttribute("aria-label", "گۆرانی");
             note.onclick = function () { muted = !song.paused; try { localStorage.setItem("rm_music", muted ? "off" : "on"); } catch (e) { } if (muted) song.pause(); else start(); sync(); };
-            document.body.appendChild(note);
+            document.body.appendChild(note); document.body.classList.add("has-music");
         }
         if (song.getAttribute("src") !== m.image) { song.src = m.image; if (started) start(); }
         sync();
@@ -81,6 +81,26 @@
         song.pause(); document.body.appendChild(v); show();
     }
 
+    var turn = 0, hold = 0;
+    function spin() {
+        var top = box && box.querySelector(".lv-top"); if (!top) return;
+        var c = top.children.length, step = 360 / c;
+        Array.prototype.forEach.call(top.children, function (b, i) {
+            var a = (i - turn) * step, depth = (Math.cos(a * Math.PI / 180) + 1) / 2;
+            b.style.transform = "translateX(" + Math.sin(a * Math.PI / 180) * -125 + "px) scale(" + (0.62 + depth * 0.42) + ")";
+            b.style.opacity = 0.35 + depth * 0.65; b.style.zIndex = Math.round(depth * 10);
+        });
+    }
+    setInterval(function () { if (!document.hidden && Date.now() > hold) { turn++; spin(); } }, 2600);
+    function credit() {
+        var f = app.querySelector("footer.foot"); if (!f || f.querySelector(".dev")) return;
+        var d = el("div", "dev"), me = el("img", "dev-me"), logo = el("img", "dev-logo");
+        me.src = "dev.jpg"; me.alt = "هۆشیار حسێن محمد"; logo.src = "cortexa.jpg"; logo.alt = "Cortexa";
+        me.onclick = function () { me.classList.add("big"); setTimeout(function () { me.classList.remove("big"); }, 1600); };
+        d.appendChild(logo); d.appendChild(me); d.appendChild(el("b", "", "هۆشیار حسێن محمد")); d.appendChild(el("small", "", "گەشەپێدەر"));
+        f.appendChild(d); var pw = f.querySelector(".pw"); if (pw) pw.remove();
+    }
+
     function draw() {
         var main = app.querySelector("main.wrap"); if (!main || main.querySelector(".sk-card")) return;
         if (box) box.remove();
@@ -100,7 +120,14 @@
         }
         var t = (D.themes || []).filter(on)[0];
         if (t && t.title) { var card = el("div", "lv-season", t.title); if (t.text) card.appendChild(el("p", "", t.text)); box.appendChild(card); }
-        (D.banners || []).filter(on).forEach(function (a) { box.appendChild(el("div", "lv-ban", "📣 " + a.text)); });
+        if (t && t.name === "flag") { var fl = el("img", "lv-flag"); fl.src = "flag.svg"; fl.alt = "ئاڵای کوردستان"; box.appendChild(fl); }
+        if (t && t.name === "adha") box.appendChild(el("div", "lv-adha", "🐑 قوربانی  •  🍖 دابەشکردنی گۆشت  •  🤲 خێر و چاکە  •  🏠 سەردانی خزمان"));
+        (D.banners || []).filter(on).forEach(function (a) {
+            var o = el("div", "lv-offer"), left = a.to ? Math.ceil((Date.parse(a.to) - Date.now()) / 36e5) : 0;
+            o.appendChild(el("i", "", "🎁")); var tx = el("div"); tx.appendChild(el("em", "", "ئۆفەری تایبەت")); tx.appendChild(el("b", "", a.text));
+            if (left > 0) tx.appendChild(el("small", "", "⏳ " + (left > 48 ? Math.ceil(left / 24) + " ڕۆژ" : left + " کاتژمێر") + " ماوە"));
+            o.appendChild(tx); box.appendChild(o);
+        });
 
         var top = el("div", "lv-top"), n = 0;
         (D.top || []).slice(0, 5).forEach(function (name) {
@@ -108,10 +135,11 @@
             if (!f) return;
             var card = f.closest(".card"), b = el("button"), pic = card.querySelector("img");
             b.appendChild(el("b", "", ++n)); if (pic) { var m = el("img"); m.src = pic.src; m.alt = ""; b.appendChild(m); }
-            b.appendChild(el("span", "", name)); b.onclick = function () { card.click(); }; top.appendChild(b);
+            b.appendChild(el("span", "", name)); var me = n - 1; b.onclick = function () { var c = top.children.length, front = ((turn % c) + c) % c; if (front === me) card.click(); else { turn += ((me - front + c + (c >> 1)) % c) - (c >> 1); hold = Date.now() + 6000; spin(); } }; top.appendChild(b);
         });
         if (n) { box.appendChild(el("h4", "", "🔥 پڕفرۆشەکانی ئەم هەفتەیە")); box.appendChild(top); }
         main.insertBefore(box, main.firstChild);
+        turn = 0; spin();
     }
 
     function load() {
@@ -120,6 +148,6 @@
             D = d; season(); if (sig !== last) { last = sig; draw(); }
         }).catch(function () { });
     }
-    new MutationObserver(function () { if (!box || !box.isConnected) { var m = app.querySelector("main.wrap"); if (m && m.querySelector(".card:not(.sk-card)")) draw(); } }).observe(app, { childList: true, subtree: true });
+    new MutationObserver(function () { credit(); if (!box || !box.isConnected) { var m = app.querySelector("main.wrap"); if (m && m.querySelector(".card:not(.sk-card)")) draw(); } }).observe(app, { childList: true, subtree: true });
     load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
 })();

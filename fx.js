@@ -2,8 +2,8 @@
 (function () {
     "use strict";
     var root, raf, au, btn;
-    var SKY = { newyear: "snow", newroz: "ember", eid: "fire", adha: "fire", flag: "conf", party: "conf", jli: "conf" };
-    var TUNE = { newyear: "E4 E4 E4- E4 E4 E4- E4 G4 C4 D4 E4=", newroz: "A4 C5 D5 E5- D5 C5 D5 E5 A4=", eid: "D5 F5 A5- G5 F5 E5 D5=", adha: "D5 F5 A5- G5 F5 E5 D5=", jli: "A4 C5 E5- D5 C5 A4=", flag: "C4 E4 G4 C5- G4 C5=", party: "G4 G4 C5 E5 G5- E5 G5=" };
+    var SKY = { newyear: "snow", newroz: "ember", eid: "fire", adha: "fire", flag: "conf", party: "conf", jli: "conf", birthday: "conf" };
+    var TUNE = { newyear: "E4 E4 E4- E4 E4 E4- E4 G4 C4 D4 E4=", newroz: "A4 C5 D5 E5- D5 C5 D5 E5 A4=", eid: "D5 F5 A5- G5 F5 E5 D5=", adha: "D5 F5 A5- G5 F5 E5 D5=", birthday: "G4 G4 A4- G4- C5- B4= G4 G4 A4- G4- D5- C5=", jli: "A4 C5 E5- D5 C5 A4=", flag: "C4 E4 G4 C5- G4 C5=", party: "G4 G4 C5 E5 G5- E5 G5=" };
     function el(c, t, css) { var n = document.createElement("div"); n.className = c; if (t) n.innerHTML = t; if (css) n.style.cssText = css; return n; }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function play(name) {
@@ -60,7 +60,7 @@
             add("fx-ground", "<svg viewBox='0 0 1000 100' preserveAspectRatio='none'><path fill='#eef6ff' d='M0 60Q150 15 320 55T650 50T1000 45V100H0Z'/></svg><span style='left:3%'>🎄</span><span style='left:11%'>🎁</span><span style='right:12%'>⛄</span><span style='right:3%'>🎄</span>");
         } else {
             var rays = ""; for (var i = 0; i < 21; i++) rays += "<path d='M45 30L43 21L45 13L47 21Z' transform='rotate(" + i * 360 / 21 + " 45 30)'/>";
-            var flag = "<svg viewBox='0 0 110 130'><rect x='4' y='4' width='5' height='126' fill='#c9a36a'/><g class='wave'><path fill='#ed2024' d='M9 8h90v20H9z'/><path fill='#fff' d='M9 28h90v20H9z'/><path fill='#278e43' d='M9 48h90v20H9z'/><g fill='#febd11' transform='translate(9 8)'>" + rays + "<circle cx='45' cy='30' r='9'/></g></g></svg>";
+            var flag = "<svg viewBox='0 0 110 130'><rect x='4' y='4' width='5' height='126' fill='#c9a36a'/><g class='wave'><image href='flag.svg' x='9' y='8' width='90' height='60'/></g></svg>";
             var fire = "<svg viewBox='0 0 120 130'><ellipse cx='60' cy='122' rx='55' ry='8' fill='#ff7a00' opacity='.35'/><path class='fl' fill='#e8380d' d='M60 8C78 40 108 60 96 92C86 120 34 120 24 92C14 62 46 56 60 8Z'/><path class='fl fl2' fill='#ff9d00' d='M60 38C70 62 90 74 80 98C72 116 48 116 40 98C32 78 52 70 60 38Z'/><path class='fl' fill='#ffe45c' d='M60 66C66 80 76 90 70 104C65 112 55 112 50 104C44 92 56 84 60 66Z'/><g stroke='#6b3a17' stroke-width='11' stroke-linecap='round'><path d='M14 102L104 124M106 102L16 124'/></g></svg>";
             var man = "<svg viewBox='0 0 60 130'><circle cx='30' cy='22' r='11' fill='#e8b48a'/><path fill='#222' d='M17 18Q30 0 43 18L40 13H20Z'/><path stroke='#fff' stroke-width='4' stroke-dasharray='3 3' d='M18 14H42'/><path fill='#6d5a3f' d='M16 36H44L50 72H10Z'/><path fill='#c8102e' d='M14 68H46V80H14Z'/><path fill='#6d5a3f' d='M14 80H46L52 112L38 124L30 96L22 124L8 112Z'/><path fill='#222' d='M10 122h13v7H8zM37 122h13l2 7H37z'/></svg>";
             var woman = "<svg viewBox='0 0 70 130'><path fill='#2a140c' d='M20 18Q35 2 50 18L54 56H16Z'/><circle cx='35' cy='24' r='11' fill='#eebb94'/><path fill='#f5b82e' d='M23 16Q35 0 47 16Z'/><path stroke='#f5b82e' stroke-width='3' stroke-dasharray='1 4' stroke-linecap='round' d='M24 17H46'/><path fill='#b3175c' d='M24 36H46L66 124H4Z'/><path fill='#14735a' d='M24 36L14 80L30 58ZM46 36L56 80L40 58Z'/><path stroke='#f5b82e' stroke-width='4' stroke-dasharray='5 3' fill='none' d='M22 66H48M9 112H61'/></svg>";
@@ -69,7 +69,14 @@
             if (name === "newroz") { art(fire, "left:50%;margin-left:-60px"); art(flag, "left:2%"); art(flag, "right:2%"); }
             else if (name === "flag") { art(flag, "left:2%;height:220px"); art(flag, "right:2%;height:220px"); }
             else if (name === "jli") { art(man, "left:3%"); art(woman, "left:18%"); art(woman, "right:18%"); art(man, "right:3%"); }
-            else if (name === "eid" || name === "adha") {
+            else if (name === "birthday") {
+                hang("🎈", "fx-hang");
+                var cake = "<svg viewBox='0 0 120 130'><path stroke='#fff' stroke-width='5' d='M36 46V28M60 46V22M84 46V28'/><g fill='#ffb300'><ellipse class='fl' cx='36' cy='20' rx='5' ry='9'/><ellipse class='fl fl2' cx='60' cy='13' rx='5' ry='9'/><ellipse class='fl' cx='84' cy='20' rx='5' ry='9'/></g><rect x='24' y='44' width='72' height='34' rx='8' fill='#ff7eb6'/><rect x='10' y='76' width='100' height='46' rx='10' fill='#8e5bd9'/><path stroke='#fff' stroke-width='7' stroke-linecap='round' fill='none' d='M28 50q8 12 16 0t16 0t16 0t16 0M16 84q11 14 22 0t22 0t22 0t22 0'/></svg>";
+                art(cake, "left:50%;margin-left:-60px"); add("fx-ground", "<span style='left:5%'>🎁</span><span style='left:18%'>🎉</span><span style='right:18%'>🥳</span><span style='right:5%'>🎁</span>");
+            } else if (name === "adha") {
+                hang(lamp, "fx-hang"); add("fx-moon", "🌙");
+                add("fx-ground", "<svg viewBox='0 0 1000 100' preserveAspectRatio='none'><path fill='#2f6b3a' d='M0 100V55Q200 30 420 60T1000 45V100Z'/></svg><span style='left:3%'>🕌</span><span class='hop' style='left:20%'>🐑</span><span class='hop' style='left:36%;animation-delay:-.5s'>🐏</span><span style='left:52%'>🍖</span><span style='right:22%'>🤲</span><span style='right:4%'>🌴</span>");
+            } else if (name === "eid") {
                 hang(lamp, "fx-hang"); add("fx-moon", "🌙");
                 add("fx-ground", "<svg viewBox='0 0 1000 100' preserveAspectRatio='none'><path fill='#e9c46a' d='M0 100V75H120V40L130 20L140 40V75H360Q360 20 450 5Q540 20 540 75H760V40L770 20L780 40V75H1000V100Z'/></svg>");
             } else { hang("🎈", "fx-hang"); add("fx-moon", "🪩"); }
