@@ -757,10 +757,10 @@ html[data-season="love"] .card {
 .fx .fx-love i {
     position: absolute;
     bottom: -50px;
-    animation: rise linear infinite
+    animation: lvrise linear infinite
 }
 
-@keyframes rise {
+@keyframes lvrise {
     0% {
         transform: translate(0,0);
         opacity: 0
@@ -793,4 +793,12 @@ html[data-season="love"] .card {
     30% {
         transform: scale(1)
     }
+}
+
+body.lv-down .fx-hang, body.lv-down .fx-moon {
+    opacity: 0
+}
+
+.fx-hang, .fx-moon {
+    transition: opacity .4s
 }
