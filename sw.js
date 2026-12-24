@@ -1,7 +1,7 @@
 /* Service Worker: دوای یەکەم کردنەوە، مینوو لە ئینتەرنێتی لاوازیش دەکرێتەوە */
 "use strict";
-var V = "rm-v19";
-var SHELL = ["./", "index.html", "app.css", "app.js", "live.css?v=13", "live.js?v=12", "qrlib.js", "order.js?v=3", "tour.js?v=2", "order.css?v=3", "fx.js?v=12", "flag.svg", "theme.js", "icon.svg", "logo.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "fonts/noto-sans-arabic-arabic-wght-normal.woff2", "fonts/noto-sans-arabic-latin-wght-normal.woff2"];
+var V = "rm-v20";
+var SHELL = ["./", "index.html", "app.css", "app.js", "live.css?v=13", "live.js?v=12", "qrlib.js", "order.js?v=3", "tour.js?v=3", "order.css?v=3", "fx.js?v=12", "flag.svg", "theme.js", "icon.svg", "logo.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest", "fonts/noto-sans-arabic-arabic-wght-normal.woff2", "fonts/noto-sans-arabic-latin-wght-normal.woff2"];
 
 self.addEventListener("install", function (e) {
     e.waitUntil(caches.open(V).then(function (c) {
